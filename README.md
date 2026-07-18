@@ -42,16 +42,6 @@ npm install
 npm run dev              # http://localhost:5173
 ```
 
-MongoDB no esta registrado como servicio de Windows, asi que no arranca solo:
-hay que levantarlo a mano cada vez y dejar esa terminal abierta mientras se
-desarrolla. Si algun dia se quiere que arranque solo con Windows, se registra
-como servicio desde una terminal de administrador:
-
-```powershell
-mongod --dbpath C:\data\db --logpath C:\data\mongod.log --install
-net start MongoDB
-```
-
 ### Configurar el correo
 
 El envio usa Gmail por SMTP. En `server/.env`:
