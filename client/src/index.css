@@ -1,0 +1,287 @@
+:root {
+  /* Paleta de marca. Cambiar estos tres valores reticula toda la landing. */
+  --marca-azul: #0d3b66;
+  --marca-azul-claro: #14508a;
+  --marca-amarillo: #ffd166;
+
+  --navbar-alto: 72px;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* Compensa el navbar fijo para que el titulo de la seccion no quede tapado
+   al navegar desde el menu. Tiene que coincidir con --navbar-alto. */
+section[id] {
+  scroll-margin-top: var(--navbar-alto);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  * {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+body {
+  font-family: "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  color: #212529;
+}
+
+/* --- Utilidades de marca --- */
+
+.bg-marca {
+  background-color: var(--marca-azul);
+}
+
+.texto-marca {
+  color: var(--marca-azul);
+}
+
+.eyebrow {
+  color: var(--marca-azul-claro);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.seccion {
+  padding: 5.5rem 0;
+}
+
+@media (max-width: 767.98px) {
+  .seccion {
+    padding: 3.5rem 0;
+  }
+}
+
+/* --- Navbar --- */
+
+.navbar-principal {
+  min-height: var(--navbar-alto);
+  background-color: rgba(13, 59, 102, 0.97);
+  backdrop-filter: blur(6px);
+}
+
+.navbar-principal .nav-link {
+  color: rgba(255, 255, 255, 0.75);
+  font-weight: 500;
+  padding: 0.5rem 1rem;
+  position: relative;
+  transition: color 0.2s ease;
+}
+
+.navbar-principal .nav-link:hover,
+.navbar-principal .nav-link:focus {
+  color: #fff;
+}
+
+.navbar-principal .nav-link.active {
+  color: #fff;
+}
+
+/* Subrayado de la seccion activa. En movil el menu es vertical, asi que la
+   barra se dibuja solo en escritorio. */
+@media (min-width: 992px) {
+  .navbar-principal .nav-link.active::after {
+    content: "";
+    position: absolute;
+    left: 1rem;
+    right: 1rem;
+    bottom: 0.15rem;
+    height: 2px;
+    background: var(--marca-amarillo);
+    border-radius: 2px;
+  }
+}
+
+/* --- Hero --- */
+
+.hero {
+  background:
+    linear-gradient(115deg, rgba(13, 59, 102, 0.94) 0%, rgba(9, 34, 60, 0.88) 100%),
+    url("https://images.unsplash.com/photo-1519003722824-194d4455a60c?auto=format&fit=crop&w=1920&q=70")
+      center / cover no-repeat;
+  color: #fff;
+  padding-top: calc(var(--navbar-alto) + 5rem);
+  padding-bottom: 6rem;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+}
+
+.hero__destacado {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 0.95rem;
+}
+
+.hero__destacado svg {
+  color: var(--marca-amarillo);
+  flex-shrink: 0;
+}
+
+/* --- Botones --- */
+
+.btn-marca {
+  background-color: var(--marca-amarillo);
+  border-color: var(--marca-amarillo);
+  color: #1a1a1a;
+  font-weight: 600;
+}
+
+.btn-marca:hover,
+.btn-marca:focus,
+.btn-marca:active {
+  background-color: #f5c04a;
+  border-color: #f5c04a;
+  color: #1a1a1a;
+}
+
+.btn-marca:disabled {
+  background-color: var(--marca-amarillo);
+  border-color: var(--marca-amarillo);
+  color: #1a1a1a;
+}
+
+/* --- Nosotros --- */
+
+.estadistica {
+  text-align: center;
+  padding: 1.25rem 0.5rem;
+}
+
+.estadistica__valor {
+  color: var(--marca-azul);
+  font-size: 2.25rem;
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.estadistica__etiqueta {
+  color: #6c757d;
+  font-size: 0.875rem;
+  margin-top: 0.25rem;
+}
+
+.valor-icono {
+  width: 3rem;
+  height: 3rem;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: rgba(13, 59, 102, 0.08);
+  color: var(--marca-azul);
+  font-size: 1.25rem;
+  flex-shrink: 0;
+}
+
+/* --- Servicios --- */
+
+.servicio-card {
+  border: 1px solid #e9ecef;
+  border-radius: 0.75rem;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+  height: 100%;
+}
+
+.servicio-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(13, 59, 102, 0.25);
+  box-shadow: 0 12px 28px rgba(13, 59, 102, 0.12);
+}
+
+.servicio-card__icono {
+  width: 3.25rem;
+  height: 3.25rem;
+  border-radius: 0.75rem;
+  display: grid;
+  place-items: center;
+  background: var(--marca-azul);
+  color: var(--marca-amarillo);
+  font-size: 1.5rem;
+  margin-bottom: 1rem;
+}
+
+/* --- Contacto --- */
+
+.contacto-dato {
+  display: flex;
+  gap: 0.9rem;
+  align-items: flex-start;
+}
+
+.contacto-dato__icono {
+  color: var(--marca-azul);
+  font-size: 1.1rem;
+  margin-top: 0.2rem;
+  flex-shrink: 0;
+}
+
+.contacto-dato__etiqueta {
+  color: #6c757d;
+  font-size: 0.8125rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.contacto-dato__valor {
+  color: #212529;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+a.contacto-dato__valor:hover {
+  color: var(--marca-azul);
+  text-decoration: underline;
+}
+
+.form-valoracion {
+  border: 1px solid #e9ecef;
+  border-radius: 0.75rem;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.06);
+}
+
+.form-valoracion .form-control:focus,
+.form-valoracion .form-select:focus {
+  border-color: var(--marca-azul-claro);
+  box-shadow: 0 0 0 0.2rem rgba(13, 59, 102, 0.15);
+}
+
+/* --- Footer --- */
+
+.footer {
+  background-color: #092a43;
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.footer a {
+  color: rgba(255, 255, 255, 0.72);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.footer a:hover {
+  color: var(--marca-amarillo);
+}
+
+.footer__red {
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 50%;
+  display: inline-grid;
+  place-items: center;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.footer__red:hover {
+  background: rgba(255, 209, 102, 0.18);
+}
